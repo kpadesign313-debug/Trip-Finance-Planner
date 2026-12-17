@@ -172,7 +172,7 @@ function fill(){var w=$("ew").value,m=$("im").value;
 fill();
 $("q").oninput=render;$("chips").onclick=function(e){var f=e.target.getAttribute("data-f");if(f){S.f=f;render()}};
 function say(t){$("ok").textContent=t}
-function fail(){say("Could not save – this account may not have write access")}
+function fail(e){say("Could not save – "+((e&&(e.message||e.details))||"unknown error")+((e&&e.code)?" ("+e.code+")":""))}
 async function sha(s){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
 $("unlock").onclick=async function(){var b=$("unlock");b.textContent="Checking…";
  try{var r=await SB.auth.signInWithPassword({email:ADMIN_EMAIL,password:$("pin").value});if(r.error)throw r.error;$("pin").value="";$("pe").textContent=""}catch(e){$("pe").textContent="Incorrect PIN"}
@@ -257,7 +257,7 @@ window.addEventListener("hashchange",function(){S.stu=(location.hash==="#student
 nav();render();
 var SB;
 (async function(){
- if(SUPABASE_URL==="https://ldxncpqdkgelhjbhfhnz.supabase.co"){$("msg").textContent="Supabase details are missing – open index.html and paste them (see README).";return}
+ if(SUPABASE_URL==="PASTE_SUPABASE_URL"){$("msg").textContent="Supabase details are missing – open index.html and paste them (see README).";return}
  SB=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
  function load(c){return SB.from("kv").select("id,data").eq("collection",c).then(function(r){return r.data||[]})}
  function watch(c,fn){var go=function(){load(c).then(fn)};go();SB.channel("kv-"+c+"-"+Math.random().toString(36).slice(2)).on("postgres_changes",{event:"*",schema:"public",table:"kv",filter:"collection=eq."+c},go).subscribe();setInterval(go,30000)}
