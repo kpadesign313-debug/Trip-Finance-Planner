@@ -111,8 +111,8 @@ body.stu nav,body.stu #role{display:none}
 <script type="module">
 import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm";
 /* ====== PASTE YOUR SUPABASE DETAILS HERE (Project Settings → API) ====== */
-const SUPABASE_URL="PASTE_SUPABASE_URL";          // e.g. https://abcdxyz.supabase.co
-const SUPABASE_ANON_KEY="PASTE_ANON_PUBLIC_KEY";  // the "anon public" key
+const SUPABASE_URL="https://ldxncpqdkgelhjbhfhnz.supabase.co";          // e.g. https://abcdxyz.supabase.co
+const SUPABASE_ANON_KEY="sb_publishable_JsOK3RQborPq9ipLYpq-GA_gwHTkQEJ";  // the "anon public" key
 /* ======================================================================= */
 var BASE;var NAMES=["ANWER","JURAIJ","THAMEEM","ASHIR","AZIM","BATHISHA","RIHAN","KODAG","ABRAR","RAZEEN","SHAZIN","RAIHAN","RABEEH","HANAN","THANSEER","ZAYAN","RUFAID","VAHID","SWABEEH","SHAHIL","ADHIL","SHAHEEM","HISHAM","ARAFATH","KHALANDAR","SHAHEER","RABEEH PCKD","MIRZAN","SAHAD","SINAN","FAYAZ","BASITH","RIZWAN MH","SHAMMMAS","SHIHAB","SAHEED","RAZI","SWALIH","RAMSHAD","ASHIR","RAMEES","RABEEH","ANAS","RAZWI","SHAREEF","ALI","ASHIQ","MUZAMMIL"];
 BASE=NAMES.slice();var HASH="13f62184792057ecfdb600986ea358bd4b5b7f033cbbe2ba0f3278de4ca7d048";
@@ -257,7 +257,7 @@ window.addEventListener("hashchange",function(){S.stu=(location.hash==="#student
 nav();render();
 var SB;
 (async function(){
- if(SUPABASE_URL==="PASTE_SUPABASE_URL"){$("msg").textContent="Supabase details are missing – open index.html and paste them (see README).";return}
+ if(SUPABASE_URL==="https://ldxncpqdkgelhjbhfhnz.supabase.co"){$("msg").textContent="Supabase details are missing – open index.html and paste them (see README).";return}
  SB=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
  function load(c){return SB.from("kv").select("id,data").eq("collection",c).then(function(r){return r.data||[]})}
  function watch(c,fn){var go=function(){load(c).then(fn)};go();SB.channel("kv-"+c+"-"+Math.random().toString(36).slice(2)).on("postgres_changes",{event:"*",schema:"public",table:"kv",filter:"collection=eq."+c},go).subscribe();setInterval(go,30000)}
